@@ -1,0 +1,153 @@
+/* Shop grid: products float as cutouts over a faint barbed-wire field, in place of white boxed cards. */
+.shop-section { background: #000 url("../../assets/images/shop-wire-bg.webp") center top / 1400px auto repeat; }
+#shop-products.shop-grid { gap: 3rem 2rem; }
+.product-card { background: transparent; border: 0; border-radius: 0; overflow: visible; backdrop-filter: none; box-shadow: none; }
+.product-card::before, .product-flames, .product-overlay { display: none; }
+.product-card:hover { transform: translateY(-6px); box-shadow: none; border-color: transparent; }
+.product-image { height: auto; aspect-ratio: 1 / 1; background: none; overflow: visible; display: flex; align-items: center; justify-content: center; }
+.product-image img { width: 92%; height: 92%; object-fit: contain; transition: transform .4s ease, filter .4s ease; opacity: 0; }
+.product-image img.cutout-ready { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.18)); }
+.product-card:hover .product-image img { transform: scale(1.04); filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 0 22px rgba(255,255,255,.28)); }
+.product-info { text-align: center; padding: 1rem .25rem 0; }
+.product-title { font-size: 1.05rem; letter-spacing: .06em; text-shadow: none; margin-bottom: .2rem; }
+.product-price { font-size: 1rem; color: #cfd6e6; font-weight: 500; text-shadow: none; }
+@media (max-width: 600px) { #shop-products.shop-grid { gap: 2rem 1rem; } }
+
+/* Backup background (thorn wreaths in steel grey). Switch by adding ?bg=thorns to the URL, or by putting class="bg-thorns" on <body>. */
+body.bg-thorns .shop-section { background-image: url("../../assets/images/shop-thorns-bg.webp"); background-size: 1400px auto; }
+
+/* Stay updated: flat and quiet, continuing the grid's field instead of a grey gradient band. */
+.newsletter-section { background: #000; border-top: 1px solid rgba(255,255,255,.08); padding: 4.5rem 0; }
+.newsletter-title { font-size: 2rem; text-shadow: none; letter-spacing: .06em; margin-bottom: .6rem; }
+.newsletter-subtitle { color: #9aa0ad; font-size: 1rem; max-width: 34rem; margin: 0 auto 1.75rem; }
+.newsletter-form { max-width: 440px; gap: 0; }
+.newsletter-form input { border-radius: 0; border: 1px solid rgba(255,255,255,.18); border-right: 0; background: #0a0a0a; padding: .95rem 1rem; }
+.newsletter-form input:focus { border-color: rgba(255,255,255,.45); box-shadow: none; }
+.newsletter-form button, .newsletter-form .btn { border-radius: 0; background: #fff; color: #000; border: 1px solid #fff; padding: .95rem 1.4rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; box-shadow: none; }
+.newsletter-form button:hover, .newsletter-form .btn:hover { background: #e6e6e6; border-color: #e6e6e6; transform: none; box-shadow: none; }
+.newsletter-form button i, .newsletter-form .btn i { display: none; }
+
+/* Product page gallery: cutouts on the thorn field instead of grey boxes. */
+.pd-gallery, .pd-img-grid, .pd-img-grid.gallery-primary-layout { background: #000 url("../../assets/images/shop-thorns-bg.webp") center top / 1400px auto repeat; }
+.pd-img-main, .pd-thumb, .pd-carousel-slide, .pd-carousel-slide img, .pd-carousel-thumb, .pd-carousel, .pd-carousel-track, .pd-carousel-thumbs, .pd-carousel-dots { background: transparent; }
+/* Phone carousel thumbnails match the desktop ones: small frosted squares on the thorn panel, no dark strip behind them */
+.pd-carousel-thumbs { padding: 4px 12px 14px; gap: 8px; justify-content: center; }
+.pd-carousel-thumb { border-radius: 4px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.55); opacity: .7; }
+.pd-carousel-thumb img { object-fit: contain; padding: 4px; }
+.pd-carousel-thumb.active { opacity: 1; border-color: rgba(255,255,255,.8); box-shadow: none; }
+.pd-img-main::after { display: none; }
+.pd-img-main img, .pd-carousel-slide img, .pd-thumb img, .pd-carousel-thumb img { object-fit: contain; opacity: 0; transition: none; }   /* hidden instantly while a raw image is swapped in */
+.pd-gallery img.cutout-ready { opacity: 1; transition: opacity .25s ease, filter .4s ease; filter: drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(255,255,255,.16)); }
+/* Thumbnails float over the bottom of the main image instead of sitting in their own black band, so the thorn panel runs edge to edge. */
+.pd-img-grid.gallery-primary-layout { position: relative; }
+.pd-img-main { padding-bottom: 92px; }
+.pd-thumb-row { position: absolute; left: 0; right: 0; bottom: 16px; background: transparent; border-top: 0; padding: 0 12px; gap: 8px; z-index: 3; }
+.pd-thumb { flex: 0 0 64px; height: 64px; border-radius: 4px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .7; }
+.pd-thumb img { object-fit: contain; padding: 4px; }
+.pd-thumb:hover { opacity: 1; border-color: rgba(255,255,255,.4); }
+.pd-thumb.active { opacity: 1; border-color: rgba(255,255,255,.8); box-shadow: none; }
+
+/* Product accordions: flat rows with hairline dividers instead of stacked boxes. */
+.pd-accordions { border-top: 1px solid rgba(255,255,255,.12); }
+.pd-accordion { border: 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0; margin: 0; background: transparent; }
+.pd-accordion:hover, .pd-accordion.open { border-color: rgba(255,255,255,.12); }
+.pd-accordion-header { padding: 1.05rem .25rem; background: transparent; }
+.pd-accordion-header:hover { background: transparent; }
+.pd-accordion-header:hover .pd-accordion-title { color: #fff; }
+.pd-accordion-title { font-size: 1rem; letter-spacing: .12em; color: rgba(255,255,255,.85); gap: 0; }
+.pd-accordion-title i { display: none; }
+.pd-accordion-arrow { color: rgba(255,255,255,.5); font-size: 0; width: 14px; height: 14px; position: relative; }
+.pd-accordion-arrow::before, .pd-accordion-arrow::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; transition: transform .25s ease; }
+.pd-accordion-arrow::after { transform: rotate(90deg); }
+.pd-accordion.open .pd-accordion-arrow { transform: none; color: #fff; }
+.pd-accordion.open .pd-accordion-arrow::after { transform: rotate(0deg); }   /* plus becomes minus */
+.pd-accordion-body { padding: 0 .25rem 1.25rem; border-top: 0; color: rgba(255,255,255,.68); font-size: .9rem; line-height: 1.65; }
+
+/* "We think you'll like": same cutouts as the shop, on the thorn field, quiet title. */
+.related-section { padding: 2.5rem 0 2.75rem; background: #000 url("../../assets/images/shop-thorns-bg.webp") center top / 1400px auto repeat; border-top: 1px solid rgba(255,255,255,.08); }
+.related-title { text-shadow: none; color: #fff; margin-bottom: 1.5rem; }
+.related-title::after { background: rgba(255,255,255,.25); box-shadow: none; width: 48px; height: 1px; }
+.related-grid { flex-wrap: nowrap; gap: 2rem 2.5rem; }   /* always one row: the four cards share the width */
+.related-grid .merch-preview-card { flex: 1 1 0; min-width: 0; width: auto; max-width: 230px; background: transparent; border: 0; border-radius: 0; overflow: visible; backdrop-filter: none; box-shadow: none; }
+.related-grid .merch-preview-card::before, .related-grid .merch-preview-overlay { display: none; }
+.related-grid .merch-preview-card:hover { transform: translateY(-6px); box-shadow: none; border-color: transparent; }
+.related-grid .merch-preview-image { height: auto; aspect-ratio: 1 / 1; background: none; overflow: visible; display: flex; align-items: center; justify-content: center; }
+.related-grid .merch-preview-image img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: transform .4s ease, filter .4s ease; }
+.related-grid .merch-preview-image img.cutout-ready { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(255,255,255,.18)); }
+.related-grid .merch-preview-card:hover .merch-preview-image img { transform: scale(1.04); filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 0 24px rgba(255,255,255,.28)); }
+.related-grid .merch-preview-info { text-align: center; padding: .6rem .25rem 0; }
+.related-grid .merch-preview-title { text-shadow: none; letter-spacing: .06em; font-size: 1.05rem; }
+.related-grid .merch-preview-price { color: #cfd6e6; text-shadow: none; font-weight: 500; }
+@media (max-width: 600px) { .related-grid { gap: 1rem; } .related-grid .merch-preview-card { flex: 0 0 200px; max-width: 200px; } }   /* phones keep the site's side scroll */
+/* Phones: the thorn tile is 1400px wide, which at phone width can land on a bare patch. Scale it down so the thorns read. */
+@media (max-width: 600px) {
+    .pd-gallery, .pd-img-grid, .pd-img-grid.gallery-primary-layout, .related-section { background-size: 760px auto; }
+}
+/* Shop banner: a little shorter. */
+.shop-hero { min-height: 48vh; }
+@media (max-width: 600px) { .shop-hero { min-height: 36vh; } }
+
+/* Product page controls, matched to the home hero buttons: square, flat, thin steel hairline, no glow, no lift. */
+.variant-btn { border-radius: 0; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55); color: #d8d2cb; font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: 1rem; letter-spacing: .12em; font-weight: 400; min-width: 52px; }
+.variant-btn:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,.08); }
+.variant-btn.active { border-color: #fff; color: #000; background: #f2ece6; box-shadow: none; }
+.variant-btn.unavailable { opacity: .3; }
+.pd-qty-ctrl { border-radius: 0; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55); }
+.pd-qty-btn { background: transparent; color: #f2ece6; }
+.pd-qty-btn:hover { background: rgba(255,255,255,.08); }
+.pd-qty-val { border-left-color: rgba(255,255,255,.2); border-right-color: rgba(255,255,255,.2); color: #f2ece6; }
+.pd-atc-btn { border-radius: 0; font-weight: 400; letter-spacing: .2em; font-size: 1.1rem; padding: 0; height: 52px; color: #000 !important;
+    background: #f2ece6 !important; border: 1px solid #f2ece6 !important; box-shadow: none !important; text-shadow: none; }
+.pd-atc-btn:hover { transform: none; background: #fff !important; border-color: #fff !important; box-shadow: none !important; }
+.pd-atc-btn:active { transform: none; }
+.pd-atc-btn i { font-size: .9em; }
+.pd-atc-btn.success { background: #f2ece6 !important; border-color: #f2ece6 !important; box-shadow: none !important; color: #000 !important; }
+.pd-atc-btn:disabled { opacity: .45; }
+
+/* Accordion bodies: one language for all six. Every item is a row on a hairline. Labels and questions are small muted
+   uppercase, values and answers are bone body text. No bullets, no pills, no blue. */
+.pd-accordion-body, .pd-accordion-body p, .pd-detail-value, .pd-accordion-list li, .pd-faq-item p, .pd-size-note { font-family: 'Inter', sans-serif; font-size: .9rem; line-height: 1.6; color: rgba(242,236,230,.78); }
+.pd-detail-label, .pd-faq-item strong { font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(242,236,230,.45); }
+.pd-accordion-details { gap: 0; }
+.pd-detail-row { padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.07); align-items: baseline; }
+.pd-detail-row:last-child { border-bottom: 0; }
+.pd-detail-label { min-width: 150px; }
+.pd-accordion-list { padding: 0; margin: 0; }
+.pd-accordion-list li { padding: .55rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.pd-accordion-list li:last-child { border-bottom: 0; }
+.pd-accordion-list li::before { display: none; }
+.pd-accordion-tags { display: block; gap: 0; padding: .55rem 0 0; }
+.pd-feature-tag { display: inline; background: none; border: 0; border-radius: 0; padding: 0; font-size: .9rem; color: rgba(242,236,230,.78); letter-spacing: 0; }
+.pd-feature-tag + .pd-feature-tag::before { content: "\00a0\00b7\00a0\00a0"; color: rgba(242,236,230,.35); }
+.pd-size-note { margin: .55rem 0 .75rem; }
+.pd-accordion-body table { display: table; width: 100%; border-collapse: collapse; table-layout: fixed; font-family: 'Inter', sans-serif; font-size: .78rem; background: transparent; border: 0; margin: 0; }
+.pd-accordion-body th, .pd-accordion-body td { padding: .45rem .3rem; text-align: center; border: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: transparent; color: rgba(242,236,230,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-accordion-body th { font-weight: 500; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(242,236,230,.45); }
+.pd-accordion-body tr > :first-child { text-align: left; }
+.pd-accordion-body tr:last-child td { border-bottom: 0; }
+.pd-accordion-body p { margin: .55rem 0 0; }
+.pd-faq-list { gap: 0; }
+.pd-faq-item { padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.pd-faq-item:last-child { border-bottom: 0; }
+.pd-faq-item strong { margin-bottom: .25rem; }
+.pd-faq-item p { margin: 0; }
+.pd-faq-item p a { color: rgba(242,236,230,.9); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(242,236,230,.4); }
+.pd-faq-item p a:hover { color: #fff; }
+@media (max-width: 600px) { .pd-detail-label { min-width: 120px; } .pd-accordion-body table { display: table; font-size: .7rem; } .pd-accordion-body th, .pd-accordion-body td { padding: .4rem .15rem; } }
+/* Shopify's size table ships with inline widths, light borders and light backgrounds; the flags below are needed to beat them. */
+.pd-accordion-body table { width: 100% !important; min-width: 0 !important; }
+.pd-accordion-body th, .pd-accordion-body td { width: auto !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.07) !important; background: transparent !important; color: rgba(242,236,230,.78) !important; font-weight: 400 !important; }
+.pd-accordion-body tr:last-child td { border-bottom: 0 !important; }
+.pd-accordion-body thead, .pd-accordion-body tbody { background: transparent !important; }
+.pd-accordion-body ul, .pd-accordion-body ol { margin: 0; padding: 0; list-style: none; }
+.pd-accordion-list li { padding-left: 0; }
+.pd-accordion-body tr:nth-child(even), .pd-accordion-body tr:hover { background: transparent !important; }
+.pd-accordion-body tr > :first-child { width: 22% !important; white-space: normal; overflow: visible; text-overflow: clip; padding-left: 0; }
+.pd-accordion-body tr > :last-child { padding-right: 0; }
+/* Phones: the eleven-column size table cannot fit, so it keeps its natural width and scrolls sideways instead of truncating. */
+@media (max-width: 600px) {
+    .pd-accordion-body table { display: block !important; overflow-x: auto; -webkit-overflow-scrolling: touch; table-layout: auto; width: 100% !important; font-size: .78rem; }
+    .pd-accordion-body table thead, .pd-accordion-body table tbody { display: table; min-width: 560px; width: 100%; border-collapse: collapse; }
+    .pd-accordion-body th, .pd-accordion-body td { overflow: visible; text-overflow: clip; padding: .45rem .4rem; }
+    .pd-accordion-body tr > :first-child { width: 110px !important; }
+}

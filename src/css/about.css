@@ -1,806 +1,127 @@
 /* =============================================
-   ABOUT PAGE STYLES
+   ABOUT PAGE — black, bone and steel. Photos carry the page; type stays quiet.
+   Staging facelift: layout and styling only, copy untouched.
    ============================================= */
-
-/* ---- Hero ---- */
-.about-hero {
-    position: relative;
-    height: 70vh;
-    min-height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 80px;
-}
-
-.about-hero-bg {
-    position: absolute;
-    inset: 0;
-}
-
-.about-hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    filter: grayscale(20%) brightness(0.7);
-}
-
-/* Desktop shows about-10, mobile shows about-7 (B&W performance photo) */
-.about-hero-mobile {
-    display: none;
-}
-
-.about-hero-desktop {
-    display: block;
-}
-
-.about-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.1) 0%,
-        rgba(0, 0, 0, 0.3) 50%,
-        rgba(0, 0, 0, 0.85) 100%
-    );
-}
-
-.about-hero-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 0 1rem;
-}
-
-.about-hero-title {
-    font-family: 'Bebas Neue', cursive;
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: #ffffff;
-    text-shadow:
-        0 0 20px rgba(0, 102, 255, 0.6),
-        0 0 40px rgba(0, 102, 255, 0.3),
-        2px 2px 0 rgba(0, 0, 0, 0.8);
-    margin: 0;
-    line-height: 1;
-}
-
-/* ---- Bio Section ---- */
-.bio-section {
-    padding: 80px 0;
-    background: #000000;
-    border-top: 1px solid rgba(0, 102, 255, 0.2);
-}
-
-.bio-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-}
-
-.bio-heading {
-    font-family: 'Bebas Neue', cursive;
-    font-size: clamp(2rem, 4vw, 3rem);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #0066ff;
-    text-shadow: 0 0 15px rgba(0, 102, 255, 0.5);
-    margin: 0 0 1.5rem;
-}
-
-.bio-body p {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 1.05rem;
-    line-height: 1.85;
-    margin-bottom: 1.25rem;
-}
-
-.bio-sign-off {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 1rem;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(0, 102, 255, 0.2);
-    line-height: 1.8;
-}
-
-.bio-sign-off strong {
-    color: #ffffff;
-    font-size: 0.95rem;
-    letter-spacing: 0.3px;
-}
-
-.bio-portrait {
-    position: relative;
-}
-
-.bio-portrait-img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 4px;
-    border: 1px solid rgba(0, 102, 255, 0.2);
-    box-shadow:
-        0 10px 40px rgba(0, 0, 0, 0.6),
-        0 0 30px rgba(0, 102, 255, 0.1);
-    filter: grayscale(15%);
-    transition: filter 0.4s ease;
-}
-
-.bio-portrait-img:hover {
-    filter: grayscale(0%);
-}
-
-/* =============================================
-   MEDIA SECTION
-   ============================================= */
-.media-section {
-    padding: 80px 0 0;
-    background: #050505;
-    border-top: 1px solid rgba(0, 102, 255, 0.15);
-}
-
-.media-main-heading {
-    font-family: 'Bebas Neue', cursive;
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: #eaf2ff;
-    text-shadow:
-        0 0 15px rgba(200, 225, 255, 0.55),
-        0 0 40px rgba(100, 160, 255, 0.4),
-        0 0 80px rgba(50, 100, 220, 0.22),
-        2px 2px 0px rgba(0, 0, 0, 0.9);
-    margin: 0 0 1rem;
-    text-align: center;
-    position: relative;
-    display: inline-block;
-    width: 100%;
-}
-
-.media-main-heading::after {
-    content: '';
-    display: block;
-    margin: 0.6rem auto 0;
-    width: 120px;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(0, 102, 255, 0.5) 50%,
-        transparent 100%
-    );
-}
-
-/* ---- Feed Block ---- */
-.media-feed-block {
-    padding: 3rem 0;
-}
-
-.media-feed-block + .media-feed-block {
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-/* ---- Feed Header ---- */
-.media-feed-header {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin-bottom: 1.5rem;
-}
-
-.media-feed-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    color: #fff;
-    flex-shrink: 0;
-}
-
-.youtube-icon {
-    background: linear-gradient(135deg, #ff0000, #cc0000);
-    box-shadow: 0 0 10px rgba(255, 0, 0, 0.25);
-}
-
-.instagram-icon {
-    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    box-shadow: 0 0 10px rgba(225, 48, 108, 0.25);
-}
-
-.spotify-icon-badge {
-    background: linear-gradient(135deg, #1db954, #1ed760);
-    box-shadow: 0 0 10px rgba(30, 215, 96, 0.25);
-}
-
-.media-feed-title {
-    font-family: 'Bebas Neue', cursive;
-    font-size: 1.4rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #ffffff;
-    margin: 0;
-    flex: 1;
-}
-
-.media-feed-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 1.1rem;
-    border: 1px solid rgba(0, 102, 255, 0.3);
-    border-radius: 20px;
-    color: rgba(255, 255, 255, 0.75);
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    background: rgba(0, 102, 255, 0.06);
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
-
-.media-feed-cta:hover {
-    background: rgba(0, 102, 255, 0.15);
-    border-color: rgba(0, 102, 255, 0.5);
-    color: #ffffff;
-    box-shadow: 0 0 12px rgba(0, 102, 255, 0.25);
-    transform: translateY(-1px);
-}
-
-.media-feed-cta i {
-    font-size: 0.65rem;
-}
-
-/* ---- Horizontal Scroll ---- */
-.media-scroll-wrapper {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(0, 102, 255, 0.25) transparent;
-    padding: 0;
-}
-
-.media-scroll-wrapper::-webkit-scrollbar {
-    height: 5px;
-}
-
-.media-scroll-wrapper::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.02);
-}
-
-.media-scroll-wrapper::-webkit-scrollbar-thumb {
-    background: rgba(0, 102, 255, 0.25);
-    border-radius: 3px;
-}
-
-.media-scroll-wrapper::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 102, 255, 0.4);
-}
-
-.media-scroll-track {
-    display: flex;
-    gap: 1rem;
-    padding-bottom: 0.5rem;
-    min-height: 180px;
-    align-items: stretch;
-}
-
-/* ---- Loading State ---- */
-.media-feed-loading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    width: 100%;
-    min-height: 180px;
-    color: rgba(255, 255, 255, 0.35);
-    font-size: 0.85rem;
-}
-
-.feed-spinner {
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(0, 102, 255, 0.2);
-    border-top-color: #0066ff;
-    border-radius: 50%;
-    animation: feedSpin 0.8s linear infinite;
-}
-
-@keyframes feedSpin {
-    to { transform: rotate(360deg); }
-}
-
-/* =============================================
-   YOUTUBE VIDEO CARDS
-   ============================================= */
-.yt-video-card {
-    flex: 0 0 280px;
-    display: flex;
-    flex-direction: column;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 8px;
-    overflow: hidden;
-    text-decoration: none;
-    color: #fff;
-    transition: all 0.3s ease;
-}
-
-.yt-video-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 0, 0, 0.25);
-    box-shadow:
-        0 6px 25px rgba(0, 0, 0, 0.4),
-        0 0 15px rgba(255, 0, 0, 0.08);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.yt-thumb-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #111;
-}
-
-.yt-thumb-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease, filter 0.3s ease;
-    filter: brightness(0.85);
-}
-
-.yt-video-card:hover .yt-thumb-wrap img {
-    transform: scale(1.05);
-    filter: brightness(1);
-}
-
-.yt-play-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.yt-video-card:hover .yt-play-overlay {
-    opacity: 1;
-}
-
-.yt-play-overlay i {
-    font-size: 2.2rem;
-    color: #ff0000;
-    filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.5));
-    transition: transform 0.3s ease;
-}
-
-.yt-video-card:hover .yt-play-overlay i {
-    transform: scale(1.1);
-}
-
-.yt-video-info {
-    padding: 0.75rem 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    flex: 1;
-}
-
-.yt-video-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 0;
-    line-height: 1.3;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.yt-video-date {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.35);
-    letter-spacing: 0.3px;
-}
-
-/* =============================================
-   INSTAGRAM PROFILE CARD (Dark Mode)
-   ============================================= */
-.ig-profile-card-link {
-    display: block;
-    text-decoration: none;
-    color: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.02);
-    transition: all 0.35s ease;
-}
-
-.ig-profile-card-link:hover {
-    border-color: rgba(225, 48, 108, 0.3);
-    box-shadow: 0 6px 30px rgba(225, 48, 108, 0.1);
-    transform: translateY(-2px);
-}
-
-.ig-profile-card-dark {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 1.5rem;
-    background: rgba(0, 0, 0, 0.4);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.ig-card-left {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.ig-avatar-ring {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    padding: 2px;
-    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    flex-shrink: 0;
-}
-
-.ig-avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #050505;
-}
-
-.ig-card-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-.ig-card-handle {
-    font-weight: 700;
-    font-size: 1rem;
-    color: #fff;
-    letter-spacing: 0.3px;
-}
-
-.ig-card-name {
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.45);
-}
-
-.ig-card-right {
-    flex-shrink: 0;
-}
-
-.ig-card-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #e6683c, #dc2743);
-    color: #fff;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
-
-.ig-profile-card-link:hover .ig-card-btn {
-    box-shadow: 0 0 15px rgba(225, 48, 108, 0.4);
-}
-
-/* Instagram Photo Preview Grid */
-.ig-card-preview {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 2px;
-}
-
-.ig-preview-img {
-    position: relative;
-    width: 100%;
-    padding-top: 100%; /* Force square aspect ratio */
-    overflow: hidden;
-}
-
-.ig-preview-img img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.85);
-    transition: filter 0.3s ease;
-}
-
-.ig-profile-card-link:hover .ig-preview-img img,
-.ig-profile-card-wrapper:hover .ig-preview-img img {
-    filter: brightness(1);
-}
-
-/* Instagram Profile Card Wrapper */
-.ig-profile-card-wrapper {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.02);
-    transition: all 0.35s ease;
-}
-
-.ig-profile-card-wrapper:hover {
-    border-color: rgba(225, 48, 108, 0.3);
-    box-shadow: 0 6px 30px rgba(225, 48, 108, 0.1);
-}
-
-.ig-profile-card-link-header {
-    display: block;
-    text-decoration: none;
-    color: #fff;
-}
-
-.ig-preview-img {
-    cursor: pointer;
-}
-
-.ig-preview-img:hover img {
-    filter: brightness(1.1) !important;
-    transform: scale(1.05);
-}
-
-.ig-preview-img img {
-    transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-/* =============================================
-   LIGHTBOX
-   ============================================= */
-.ig-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.ig-lightbox.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.ig-lightbox-img-wrap {
-    max-width: 90vw;
-    max-height: 85vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ig-lightbox-img-wrap img {
-    max-width: 100%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 4px;
-    box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6);
-    transform: scale(0.9);
-    transition: transform 0.3s ease;
-}
-
-.ig-lightbox.active .ig-lightbox-img-wrap img {
-    transform: scale(1);
-}
-
-.ig-lightbox-close,
-.ig-lightbox-prev,
-.ig-lightbox-next {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    z-index: 10001;
-}
-
-.ig-lightbox-close {
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ig-lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: rotate(90deg);
-}
-
-.ig-lightbox-prev,
-.ig-lightbox-next {
-    top: 50%;
-    transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ig-lightbox-prev {
-    left: 1.5rem;
-}
-
-.ig-lightbox-next {
-    right: 1.5rem;
-}
-
-.ig-lightbox-prev:hover,
-.ig-lightbox-next:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(0, 102, 255, 0.4);
-    box-shadow: 0 0 15px rgba(0, 102, 255, 0.2);
-}
-
-/* =============================================
-   MUSIC EMBEDS (Spotify + SoundCloud)
-   ============================================= */
-.music-embeds-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-}
-
-.music-embed-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.music-embed-card:hover {
-    border-color: rgba(0, 102, 255, 0.2);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.music-embed-card iframe {
-    display: block;
-    width: 100%;
-    border: none;
-}
-
-/* SoundCloud dark mode override — dim the light background areas */
-.soundcloud-dark-wrap {
-    position: relative;
-    background: #0a0a0a;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.soundcloud-dark-wrap iframe {
-    filter: brightness(0.75) saturate(1.2);
-    mix-blend-mode: screen;
-}
-
-/* =============================================
-   RESPONSIVE
-   ============================================= */
+:root { --ab-bone: #f2ece6; --ab-line: rgba(255,255,255,.12); --ab-mute: rgba(242,236,230,.5); --ab-body: rgba(242,236,230,.82); }
+
+.about-hero { position: relative; height: 54vh; min-height: 380px; max-height: 620px; margin-top: 80px; overflow: hidden; background: #000; display: flex; align-items: flex-end; }
+.about-hero-bg { position: absolute; inset: 0; }
+.about-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; filter: grayscale(100%) contrast(1.05) brightness(.8); }   /* back tattoo photo: crop lands on the neck and the bat */
+.about-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 75%, #000 100%); }
+.about-hero-content { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 2.5rem max(20px, env(safe-area-inset-right)); text-align: left; }
+.about-hero-content::before { content: 'About'; display: block; font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #3d8bff; margin-bottom: .7rem; }
+.about-hero-title { font-family: 'Hells Savior Brush','Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 400; letter-spacing: 0; text-transform: uppercase; color: var(--ab-bone); margin: 0; line-height: .95; text-shadow: none; }
+
+/* ---- Story ---- */
+.bio-section { padding: 6rem 0 7rem; background: #000; border-top: 1px solid var(--ab-line); }
+.bio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 5rem; align-items: start; }
+.bio-heading { font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: 2.2rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--ab-bone); text-shadow: none; margin: 0 0 1.75rem; padding-bottom: .9rem; border-bottom: 1px solid var(--ab-line); position: relative; }
+.bio-heading::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 56px; height: 1px; background: #0066ff; }
+.bio-body { max-width: 68ch; }
+.bio-body p { font-family: 'Inter', sans-serif; color: var(--ab-body); font-size: 1.05rem; line-height: 1.8; margin: 0 0 1.4rem; }
+.bio-body > p:first-child { color: var(--ab-bone); }
+.bio-sign-off { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--ab-line); color: var(--ab-mute); font-size: 1rem; line-height: 1.8; }
+.bio-sign-text { display: block; }
+.bio-signature-mark { height: 72px; width: auto; display: block; flex-shrink: 0; }
+.bio-sign-off strong { display: block; color: var(--ab-mute); font-weight: 500; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.7; }
+.bio-sign-name { display: block; font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: .06em; color: var(--ab-bone); line-height: 1.05; margin: .15rem 0 .15rem; }
+@media (max-width: 600px) { .bio-sign-off { gap: 1rem; } .bio-signature-mark { height: 60px; } .bio-sign-name { font-size: 1.5rem; } }
+.bio-portrait { position: sticky; top: 110px; }
+.bio-portrait-img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: 0; border: 0; box-shadow: none; filter: grayscale(100%) contrast(1.05); transition: none; }
+.bio-portrait-img:hover { filter: grayscale(100%) contrast(1.05); }
+
+/* ---- Media ---- */
+.media-section { padding: 0 0 2rem; background: #000; border-top: 1px solid var(--ab-line); }
+.media-main-heading { font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #3d8bff; text-shadow: none; text-align: left; margin: 0; padding: 2.5rem 0 1rem; display: block; width: auto; }
+.media-main-heading::after { display: none; }
+.media-feed-block { padding: 3rem 0 3.5rem; }
+.media-feed-block + .media-feed-block { border-top: 1px solid var(--ab-line); }
+.media-feed-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.media-feed-icon { display: none; }
+.media-feed-title { font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: 2rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--ab-bone); margin: 0; flex: 1; line-height: 1; }
+.media-feed-cta { display: inline-flex; align-items: center; gap: .45rem; padding: 0 0 .2rem; border: 0; border-bottom: 1px solid #0066ff; border-radius: 0; background: none; color: var(--ab-bone); text-decoration: none; font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: border-color .2s ease; box-shadow: none; transform: none; }
+.media-feed-cta:hover { border-color: #fff; color: #fff; background: none; box-shadow: none; transform: none; }
+.media-feed-cta i { color: #3d8bff; }
+.media-feed-cta i { font-size: .6rem; opacity: .7; }
+
+.media-scroll-wrapper { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; padding: 0 max(20px, calc((100vw - 1200px) / 2 + 20px)); }   /* lines up with .container */
+.media-scroll-wrapper::-webkit-scrollbar { height: 3px; }
+.media-scroll-wrapper::-webkit-scrollbar-track { background: transparent; }
+.media-scroll-wrapper::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 0; }
+.media-scroll-track { display: flex; gap: 1.25rem; padding-bottom: 1rem; min-height: 180px; align-items: stretch; }
+.media-feed-loading { display: flex; align-items: center; justify-content: center; gap: .75rem; width: 100%; min-height: 180px; color: var(--ab-mute); font-size: .85rem; }
+.feed-spinner { width: 16px; height: 16px; border: 1px solid rgba(255,255,255,.15); border-top-color: var(--ab-bone); border-radius: 50%; animation: feedSpin .8s linear infinite; }
+@keyframes feedSpin { to { transform: rotate(360deg); } }
+
+/* Videos: thumbnail and a title, nothing boxed */
+.yt-video-card { flex: 0 0 300px; display: flex; flex-direction: column; background: none; border: 0; border-radius: 0; overflow: visible; text-decoration: none; color: var(--ab-bone); transition: none; }
+.yt-video-card:hover { transform: none; border: 0; box-shadow: none; background: none; }
+.yt-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a0a; }
+.yt-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) brightness(.85); transition: filter .3s ease; transform: none; }
+.yt-video-card:hover .yt-thumb-wrap img { filter: grayscale(0%) brightness(1); transform: none; }
+.yt-play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: none; opacity: 1; transition: opacity .3s ease; }
+.yt-play-overlay i { font-size: 1rem; color: #fff; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.7); background: rgba(0,0,0,.45); padding-left: 3px; filter: none; transition: none; }
+.yt-video-card:hover .yt-play-overlay i { transform: none; background: #0066ff; border-color: #0066ff; }
+.yt-video-info { padding: .8rem 0 0; display: flex; flex-direction: column; gap: .2rem; }
+.yt-video-title { font-family: 'Inter', sans-serif; font-size: .92rem; font-weight: 500; color: var(--ab-bone); margin: 0; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.yt-video-date { font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--ab-mute); letter-spacing: .04em; }
+
+/* Instagram: just the photos. The fake profile strip is gone; the header link does the job. */
+.ig-profile-card-link-header { display: none; }
+.ig-profile-card-wrapper { border: 0; border-radius: 0; background: none; transition: none; overflow: visible; }
+.ig-profile-card-wrapper:hover { border: 0; box-shadow: none; }
+.ig-card-preview { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.ig-preview-img { position: relative; width: 100%; padding-top: 125%; overflow: hidden; cursor: pointer; background: #0a0a0a; }
+.ig-preview-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) brightness(.85); transition: filter .3s ease; transform: none; }
+.ig-preview-img:hover img { filter: grayscale(0%) brightness(1) !important; transform: none; }
+
+/* Lightbox */
+.ig-lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+.ig-lightbox.active { opacity: 1; visibility: visible; }
+.ig-lightbox-img-wrap { max-width: 90vw; max-height: 86vh; display: flex; align-items: center; justify-content: center; }
+.ig-lightbox-img-wrap img { max-width: 100%; max-height: 86vh; object-fit: contain; border-radius: 0; box-shadow: none; transform: none; }
+.ig-lightbox-close, .ig-lightbox-prev, .ig-lightbox-next { position: absolute; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.35); border-radius: 0; color: #fff; font-size: 1rem; cursor: pointer; transition: border-color .2s ease; z-index: 10001; }
+.ig-lightbox-close:hover, .ig-lightbox-prev:hover, .ig-lightbox-next:hover { border-color: #0066ff; background: rgba(0,0,0,.75); transform: none; box-shadow: none; }
+.ig-lightbox-close { top: 1.25rem; right: 1.25rem; }
+.ig-lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.ig-lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+.ig-lightbox-prev:hover, .ig-lightbox-next:hover { transform: translateY(-50%); }
+
+/* Music: the two players side by side, square */
+.music-embeds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.music-embed-card { background: #0a0a0a; border: 1px solid var(--ab-line); border-radius: 0; overflow: hidden; transition: none; }
+.music-embed-card:hover { border-color: var(--ab-line); box-shadow: none; }
+.music-embed-card iframe { display: block; width: 100%; border: none; border-radius: 0 !important; }
+.soundcloud-dark-wrap { position: relative; background: #0a0a0a; border-radius: 0; overflow: hidden; }
+.soundcloud-dark-wrap iframe { filter: brightness(.75) saturate(1.1); mix-blend-mode: screen; }
+
+/* ---- Responsive ---- */
 @media (max-width: 900px) {
-    .bio-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .bio-portrait {
-        order: -1;
-    }
-
-    .bio-portrait-img {
-        aspect-ratio: 4 / 3;
-        object-position: center 20%;
-    }
-
-    .music-embeds-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .ig-card-preview {
-        grid-template-columns: repeat(3, 1fr);
-    }
+    .bio-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .bio-portrait { order: -1; position: static; }
+    .bio-portrait-img { aspect-ratio: 4 / 3; object-position: center 20%; }
+    .music-embeds-grid { grid-template-columns: 1fr; }
+    .ig-card-preview { grid-template-columns: repeat(3, 1fr); }
+    .media-scroll-wrapper { padding: 0 20px; }
 }
-
 @media (max-width: 600px) {
-    /* Swap hero image on mobile */
-    .about-hero-desktop {
-        display: none;
-    }
-    .about-hero-mobile {
-        display: block;
-    }
-
-    /* Hide bio portrait on mobile since same photo is used as hero */
-    .bio-portrait {
-        display: none;
-    }
-
-    .about-hero {
-        height: 55vh;
-        margin-top: 60px;
-    }
-
-    .bio-section {
-        padding: 50px 0;
-    }
-
-    .media-section {
-        padding: 50px 0 0;
-    }
-
-    .media-feed-header {
-        flex-wrap: wrap;
-    }
-
-    .media-feed-cta {
-        font-size: 0.75rem;
-        padding: 0.35rem 0.9rem;
-    }
-
-    .yt-video-card {
-        flex: 0 0 240px;
-    }
-
-    .ig-profile-card-dark {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 1rem;
-    }
-
-    .ig-card-preview {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .music-embeds-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .media-feed-block {
-        padding: 2rem 0;
-    }
+    .about-hero-img { object-position: 58% 60%; }   /* portrait crop of the back tattoo: keep the neck and the bat */
+    .about-hero { height: 50vh; min-height: 340px; margin-top: 71px; }   /* the fixed phone nav is 71px tall */
+    .about-hero-content { padding: 0 20px 2rem; }
+    .bio-portrait { display: none; }   /* same photo as the phone hero */
+    .bio-section { padding: 3.5rem 0 4rem; }
+    .bio-heading { font-size: 1.9rem; }
+    .media-main-heading { padding: 2rem 0 .75rem; }
+    .media-feed-block { padding: 2rem 0 2.5rem; }
+    .media-feed-header { flex-wrap: wrap; align-items: baseline; }
+    .media-feed-title { font-size: 1.7rem; }
+    .yt-video-card { flex: 0 0 240px; }
+    .media-scroll-wrapper { padding: 0 12px; }   /* .container drops to 12px on phones */
+    .ig-card-preview { grid-template-columns: repeat(3, 1fr); gap: 4px; }
 }
+/* The Music block has the Spotify player itself, so the text link above it is redundant. */
+.media-feed-cta[href*="spotify.com"] { display: none; }
+
+/* Title artwork: the jagged HELLS SAVIOR wordmark, left on the photo under the eyebrow. */
+.about-hero-title.heading-art img { width: min(40vw, 500px); margin: 0 0 0 calc(min(40vw, 500px) * -0.06); }   /* pull back by the H's spike so the letter sits on the margin */
+@media (max-width: 768px) { .about-hero-title.heading-art img { width: 78vw; margin-left: calc(78vw * -0.06); } }

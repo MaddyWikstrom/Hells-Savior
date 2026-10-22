@@ -270,7 +270,7 @@
 }
 
 .pd-title {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: clamp(2rem, 3.5vw, 3rem);
     color: #eaf2ff;
     text-transform: uppercase;
@@ -283,7 +283,7 @@
 }
 
 .pd-price {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: clamp(1.5rem, 2.5vw, 2rem);
     color: #2255cc;
     letter-spacing: 2px;
@@ -325,7 +325,7 @@
 .pd-description h6 {
     color: rgba(255, 255, 255, 0.85);
     margin: 1rem 0 0.5rem;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 1px;
 }
 
@@ -470,7 +470,7 @@
 }
 
 .pd-accordion-title {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 0.95rem;
     letter-spacing: 1.5px;
     color: rgba(255, 255, 255, 0.8);
@@ -615,7 +615,7 @@
 }
 
 .variant-label {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 0.9rem;
     letter-spacing: 2px;
     color: rgba(255, 255, 255, 0.55);
@@ -680,7 +680,7 @@
 }
 
 .pd-qty-label {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 0.9rem;
     letter-spacing: 2px;
     color: rgba(255, 255, 255, 0.55);
@@ -717,7 +717,7 @@
 .pd-qty-val {
     min-width: 44px;
     text-align: center;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 1.15rem;
     letter-spacing: 1px;
     color: #ffffff;
@@ -734,7 +734,7 @@
     width: 100%;
     padding: 1.1rem 2rem;
     font-size: 1.05rem;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 3px;
     border-radius: 10px;
     display: flex;
@@ -833,7 +833,7 @@
 }
 
 .pd-error h3 {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 1.8rem;
     color: #ffffff;
     letter-spacing: 2px;
@@ -855,7 +855,7 @@
 }
 
 .related-title {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     color: #eaf2ff;
     letter-spacing: 4px;

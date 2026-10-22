@@ -1,368 +1,91 @@
 /* =============================================
-   SHOWS PAGE STYLES
+   SHOWS PAGE — flat, black and bone, blue only where it points at something.
+   Staging facelift.
    ============================================= */
+:root { --sh-bone: #f2ece6; --sh-line: rgba(255,255,255,.12); --sh-mute: rgba(242,236,230,.5); --sh-body: rgba(242,236,230,.8); }
+/* Hero: a live crowd shot behind the title, fading to black where the list starts. */
+.shows-hero { position: relative; margin-top: 80px; height: 300px; padding: 0; display: flex; align-items: flex-end; background: #000 url(../../assets/images/shows/shows-hero.jpg) center top / cover no-repeat; }
+.shows-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 28%, rgba(0,0,0,0) 58%),   /* darken the left where the title sits; the print stays clear */
+              linear-gradient(to bottom, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.7) 68%, #000 100%); }
+.shows-hero-title h1.heading-art img { filter: drop-shadow(0 2px 3px rgba(0,0,0,.9)) drop-shadow(0 0 14px rgba(0,0,0,.7)); }   /* black shadow only, no glow */
+.shows-hero::after { display: none; }
+.shows-hero-content { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 20px 1.25rem; text-align: left; }
+.shows-hero-title h1 { font-family: 'Hells Savior Brush','Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; letter-spacing: 0; text-transform: uppercase; color: var(--sh-bone); line-height: 1; margin: 0; padding: 0; border: 0; box-shadow: none; text-shadow: none; display: block; }
+.shows-section { padding: 0 0 4rem; background: #000; position: relative; overflow: visible; }
+.shows-section::before, .shows-section::after, .shows-section .container::before { display: none; content: none; animation: none; }
+.shows-section .container { max-width: 1000px; position: relative; z-index: 1; }
 
-/* ---- Hero — inline with card content ---- */
-.shows-hero {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 80px;
-    padding: 4rem 0 2rem;
-    background: #000000;
-}
+/* ---- Show card: one row per show on a hairline ---- */
+.show-card { position: relative; max-width: none; margin: 0; background: transparent; border: 0; border-top: 1px solid var(--sh-line); transition: none; overflow: visible; }
+.show-card:last-of-type { border-bottom: 1px solid var(--sh-line); }
+.show-card:hover { border-color: var(--sh-line); background: transparent; }
+.show-card::before { display: none; }
+.show-card-inner { padding: 2rem 0; display: grid; grid-template-columns: 120px 1fr auto; grid-template-rows: auto auto auto; column-gap: 2.5rem; row-gap: 0; align-items: start; }
+.show-card-header { display: contents; }
+.show-date-tag { font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: 2.6rem; letter-spacing: .04em; color: #3d8bff; line-height: .9; grid-row: 1 / 4; grid-column: 1; padding: 0; margin: 0; border: 0; min-width: 0; text-align: left; display: block; align-self: start; padding-top: .2rem; }
+.show-artist { font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 400; letter-spacing: .05em; text-transform: uppercase; line-height: 1; margin: 0 0 .35rem; color: var(--sh-bone); grid-column: 2; grid-row: 1; }
+.show-with { font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 400; color: var(--sh-body); letter-spacing: 0; text-transform: none; margin: 0; grid-column: 2; grid-row: 2; line-height: 1.6; }
+.show-with strong { color: var(--sh-bone); font-weight: 500; }
+.show-divider { display: none; }
+.show-details { display: flex; flex-wrap: wrap; gap: .4rem 2rem; grid-column: 2; grid-row: 3; margin-top: 1rem; align-items: baseline; }
+.show-detail-item { display: flex; flex-direction: row; align-items: baseline; gap: .5rem; }
+.show-detail-label { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: var(--sh-mute); }
+.show-detail-value { font-family: 'Inter', sans-serif; font-size: .95rem; letter-spacing: 0; color: var(--sh-body); }
+.show-ticket-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; height: 42px; padding: 0 1.4rem; font-family: 'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; font-size: .98rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--sh-bone); background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.38); border-radius: 0; transition: border-color .2s ease, background-color .2s ease; grid-column: 3; grid-row: 1 / 4; align-self: center; white-space: nowrap; margin: 0; box-shadow: none; }
+.show-ticket-btn:hover { border-color: #fff; color: var(--sh-bone); background: rgba(255,255,255,.08); box-shadow: none; }
+.show-ticket-btn i { display: none; }
+.show-ticket-btn .ticket-arrow { display: none; }
+.show-ticket-btn-primary { background: var(--sh-bone); border-color: var(--sh-bone); color: #000; }
+.show-ticket-btn-primary:hover { background: #fff; border-color: #fff; color: #000; }
 
-.shows-hero-content {
-    text-align: left;
-    z-index: 2;
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    padding: 0 20px;
-    margin: 0 auto;
-}
+/* ---- Empty state: one message, one clear action, booking as a quiet second link ---- */
+.shows-empty .show-card-inner { display: block; padding: 2.25rem 0 2.5rem; }
+.shows-empty .show-artist { margin-bottom: .45rem; }
+.shows-empty .show-with { max-width: 46ch; }
+.shows-empty-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.25rem; }
+.shows-empty .show-ticket-btn { padding: 0 1.5rem; }
+.shows-booking-link { font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--sh-bone); text-decoration: none; border-bottom: 1px solid #0066ff; padding-bottom: .15rem; }
+.shows-booking-link:hover { color: #fff; border-color: #3d8bff; }
 
-.shows-hero-title h1 {
-    font-family: 'Bebas Neue', cursive;
-    font-size: clamp(3rem, 7vw, 4.5rem);
-    font-weight: 900;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 6px;
-    line-height: 1;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 1rem;
-    border-bottom: 3px solid #0066ff;
-    box-shadow: 0 3px 12px -3px rgba(0, 102, 255, 0.4);
-}
+/* ---- Past shows: compact, muted, no ticket link ---- */
+.shows-past { margin-top: 2.5rem; }
+.shows-past-title { font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: #3d8bff; margin: 0 0 .35rem; }
+.show-card.show-past { opacity: .7; transition: opacity .2s ease; }   /* past rows sit back; a row comes up to full on hover */
+.show-card.show-past:hover { opacity: 1; }
+.show-card.show-past .show-card-inner { grid-template-columns: 120px 1fr auto; grid-template-rows: auto auto; padding: 1rem 0; column-gap: 2rem; align-items: center; }
+.show-card.show-past .show-date-tag { font-size: 1.6rem; color: rgba(242,236,230,.7); grid-row: 1 / 3; padding-top: .1rem; }
+.show-card.show-past .show-artist { font-size: 1.4rem; color: var(--sh-bone); }
+.show-card.show-past .show-with { font-size: .88rem; color: rgba(242,236,230,.78); }
+.show-card.show-past .show-details { display: flex; margin-top: 0; grid-column: 3; grid-row: 1 / 3; justify-self: end; text-align: right; }
+.show-card.show-past .show-detail-item:not(:first-child) { display: none; }   /* past rows keep the venue only */
+.show-card.show-past .show-detail-label { display: none; }
+.show-card.show-past .show-detail-value { font-size: .88rem; color: rgba(242,236,230,.72); }
+.show-card.show-past .show-ticket-btn { display: none; }
 
-/* ---- Shows Section ---- */
-.shows-section {
-    padding: 3rem 0 100px;
-    background: #000000;
-    position: relative;
-    overflow: hidden;
-}
-
-/* Background ambient elements */
-.shows-section::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    right: -150px;
-    width: 800px;
-    height: 800px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 102, 255, 0.06) 0%, rgba(0, 60, 180, 0.03) 40%, transparent 70%);
-    pointer-events: none;
-    animation: ambientDrift1 20s ease-in-out infinite alternate;
-}
-
-.shows-section::after {
-    content: '';
-    position: absolute;
-    bottom: -150px;
-    left: -200px;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 50, 180, 0.05) 0%, rgba(0, 20, 100, 0.02) 40%, transparent 70%);
-    pointer-events: none;
-    animation: ambientDrift2 25s ease-in-out infinite alternate;
-}
-
-@keyframes ambientDrift1 {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(-40px, 30px); }
-}
-
-@keyframes ambientDrift2 {
-    0% { transform: translate(0, 0); }
-    100% { transform: translate(30px, -20px); }
-}
-
-/* Subtle grid pattern background */
-.shows-section .container {
-    position: relative;
-    z-index: 1;
-}
-
-.shows-section .container::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-size: 60px 60px;
-}
-
-/* Additional floating orbs */
-.shows-hero::after {
-    content: '';
-    position: absolute;
-    top: 30%;
-    right: 10%;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0, 102, 255, 0.08) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-    filter: blur(40px);
-    animation: ambientDrift1 15s ease-in-out infinite alternate;
-}
-
-/* ---- Show Card — horizontal layout ---- */
-.show-card {
-    position: relative;
-    max-width: 900px;
-    margin: 0 auto 3rem;
-    background: rgba(255, 255, 255, 0.015);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    overflow: visible;
-    transition: all 0.4s ease;
-}
-
-.show-card:hover {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.025);
-}
-
-/* Blue left accent bar */
-.show-card::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: #0066ff;
-    box-shadow: 0 0 10px rgba(0, 102, 255, 0.4);
-}
-
-.show-card-inner {
-    padding: 2.5rem 3rem;
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-rows: auto auto auto;
-    gap: 0;
-    align-items: start;
-}
-
-/* Date tag — big bold date on the left */
-.show-date-tag {
-    font-family: 'Bebas Neue', cursive;
-    font-size: 3rem;
-    letter-spacing: 3px;
-    color: #0066ff;
-    line-height: 1;
-    grid-row: 1 / 4;
-    grid-column: 1;
-    padding-right: 2.5rem;
-    margin-right: 2.5rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    min-width: 100px;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
-}
-
-/* Artist Name */
-.show-artist {
-    font-family: 'Bebas Neue', cursive;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-bottom: 0.3rem;
-    color: #ffffff;
-    grid-column: 2;
-    grid-row: 1;
-}
-
-/* Supporting act / "WITH" line */
-.show-with {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.35);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 0;
-    grid-column: 2;
-    grid-row: 2;
-}
-
-.show-with strong {
-    color: rgba(255, 255, 255, 0.6);
-    font-weight: 500;
-}
-
-/* Divider — hidden in grid layout */
-.show-divider {
-    display: none;
-}
-
-/* Details row */
-.show-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    grid-column: 2;
-    grid-row: 3;
-    margin-top: 1.25rem;
-    align-items: flex-start;
-}
-
-.show-detail-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-}
-
-.show-detail-label {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.55rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.25);
-}
-
-.show-detail-value {
-    font-family: 'Bebas Neue', cursive;
-    font-size: 1.3rem;
-    letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-/* Ticket CTA — positioned on the right side */
-.show-ticket-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.8rem 2rem;
-    font-family: 'Bebas Neue', cursive;
-    font-size: 1.1rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: #ffffff;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 0;
-    transition: all 0.3s ease;
-    position: relative;
-    grid-column: 3;
-    grid-row: 1 / 4;
-    align-self: center;
-    white-space: nowrap;
-    margin-left: 2rem;
-}
-
-.show-ticket-btn:hover {
-    border-color: #0066ff;
-    color: #0066ff;
-    box-shadow: 0 0 20px rgba(0, 102, 255, 0.15);
-}
-
-.show-ticket-btn .ticket-arrow {
-    font-size: 1rem;
-    transition: transform 0.3s ease;
-    opacity: 0.4;
-}
-
-.show-ticket-btn:hover .ticket-arrow {
-    transform: translateX(4px);
-    opacity: 1;
-}
-
-/* ---- Show Card Header ---- */
-.show-card-header {
-    display: contents;
-}
 
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
-    .shows-hero {
-        padding: 3rem 0 1.5rem;
-    }
-
-    .show-card-inner {
-        display: flex;
-        flex-direction: column;
-        padding: 2rem 1.5rem;
-    }
-
-    .show-date-tag {
-        border-right: none;
-        padding-right: 0;
-        margin-right: 0;
-        margin-bottom: 1rem;
-        text-align: left;
-        justify-content: flex-start;
-        font-size: 2.5rem;
-    }
-
-    .show-details {
-        flex-direction: column;
-        gap: 1rem;
-        margin-top: 1rem;
-    }
-
-    .show-ticket-btn {
-        width: 100%;
-        justify-content: center;
-        margin-top: 1.5rem;
-    }
-
-    .shows-section {
-        padding: 2rem 0 60px;
-    }
-
-    .show-divider {
-        display: block;
-        width: 100%;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.06);
-        margin: 1rem 0;
-    }
+    .show-card-inner { display: flex; flex-direction: column; padding: 1.6rem 0; }
+    .show-date-tag { font-size: 2rem; margin-bottom: .6rem; }
+    .show-details { flex-direction: column; gap: .35rem; margin-top: .8rem; }
+    .show-ticket-btn { width: 100%; margin-top: 1.25rem; }
+    .shows-section { padding: 0 0 3rem; }
+    .shows-empty .show-card-inner { padding: 1.75rem 0 2rem; }
+    .shows-empty .show-ticket-btn { width: 100%; margin-top: 0; }
+    .shows-past { margin-top: 1.75rem; }
+    .shows-empty-actions { flex-direction: column; align-items: flex-start; }
+    .show-card.show-past .show-card-inner { display: grid; grid-template-columns: 84px 1fr; column-gap: 1rem; padding: 1rem 0; }
+    .show-card.show-past .show-details { grid-column: 2; grid-row: 3; justify-self: start; text-align: left; margin-top: .2rem; }
+    .shows-hero { height: 230px; }
+    .shows-hero-content { padding: 0 20px 1rem; }
+    .show-card.show-past .show-date-tag { font-size: 1.3rem; margin: 0; }
 }
-
 @media (max-width: 480px) {
-    .shows-hero {
-        margin-top: 60px;
-        padding: 2.5rem 0 1rem;
-    }
-
-    .show-card-inner {
-        padding: 1.5rem 1.25rem;
-    }
-
-    .show-date-tag {
-        font-size: 2rem;
-    }
-
-    .show-artist {
-        font-size: clamp(1.6rem, 6vw, 2.2rem);
-    }
-
-    .show-detail-value {
-        font-size: 1.1rem;
-    }
-
-    .show-ticket-btn {
-        font-size: 1rem;
-        padding: 0.7rem 1.5rem;
-    }
+    .shows-hero { margin-top: 71px; }
+    .shows-section .container { padding: 0 20px; }
 }
+
+/* Title artwork: the jagged SHOWS wordmark, centred on the photo. */
+.shows-hero-title h1.heading-art img { width: min(24vw, 300px); margin: 0 0 0 calc(min(24vw, 300px) * -0.077); }   /* pull back by the S's spike so the letter sits on the margin */
+@media (max-width: 768px) { .shows-hero-title h1.heading-art img { width: 50vw; margin-left: calc(50vw * -0.077); } }

@@ -119,19 +119,7 @@ class HellsSaviorSite {
             const scrollY = window.scrollY;
             
             if (navbar) {
-                // Change navbar appearance based on scroll
-                if (scrollY > 50) {
-                    navbar.style.background = 'rgba(0, 0, 0, 0.98)';
-                    navbar.style.backdropFilter = 'blur(20px)';
-                    navbar.style.borderBottom = '1px solid rgba(0, 102, 255, 0.5)';
-                } else {
-                    navbar.style.background = 'rgba(0, 0, 0, 0.95)';
-                    navbar.style.backdropFilter = 'blur(10px)';
-                    navbar.style.borderBottom = '1px solid rgba(0, 102, 255, 0.3)';
-                }
-                
-                // Always keep navbar visible
-                navbar.style.transform = 'translateY(0)';
+                // Nav look is owned by the stylesheet; the old inline background swap on scroll is gone.
             }
             
             lastScrollY = scrollY;

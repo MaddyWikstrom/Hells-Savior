@@ -100,7 +100,7 @@
 }
 
 .loading-title {
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 3.5rem;
     color: #ff0000;
     text-shadow: 
@@ -112,7 +112,7 @@
 }
 
 .loading-subtitle {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 1.8rem;
     color: #0066ff;
     text-shadow:
@@ -124,7 +124,7 @@
 }
 
 .loading-tagline {
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 1rem;
     color: #8a2be2;
     text-shadow:
@@ -345,7 +345,7 @@
 .loading-percentage {
     text-align: center;
     margin-top: 1rem;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 1rem;
     color: #ffffff;
     text-shadow: 1px 1px 2px #000000;
@@ -472,7 +472,7 @@
 }
 
 .unlock-text h2 {
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 2rem;
     color: #ff0000;
     text-shadow: 
@@ -512,7 +512,7 @@
 }
 
 .code-title h2 {
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 2.5rem;
     color: #0066ff;
     text-shadow: 
@@ -544,7 +544,7 @@
 }
 
 .code-digit {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 4rem;
     color: #ffffff;
     text-shadow: 
@@ -599,7 +599,7 @@
 }
 
 .typing-indicator {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 2rem;
     color: #8a2be2;
     animation: typingBlink 1s ease-in-out infinite;

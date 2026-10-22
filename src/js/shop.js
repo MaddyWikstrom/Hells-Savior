@@ -35,8 +35,9 @@ class ShopManager {
 
         this.setupEventListeners();
         this.loadProducts();
-        this.initCart();
-        this.loadCartFromStorage();
+        /* Cart UI is owned by cart.js (window.cart, localStorage 'hs_cart'). The shop page's own copy used a different
+           storage key and reset the badge and drawer to empty on every load, which made the cart look like it did not
+           persist between pages. */
         this.initShopAsciiFire();
     }
     

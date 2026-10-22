@@ -1,0 +1,49 @@
+/* The 3D chain pendant sits over the background video, in place of the flat chrome logo.
+   The video is pushed back (darker, soft blur, slight desaturation) so the chain reads as the hero and the footage as atmosphere. */
+.hero-3d { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.hero .bg-video { filter: brightness(.45) saturate(.85) blur(2px); transform: scale(1.02); }
+.hero .overlay { background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 100%); }
+
+
+/* Home merch strip: same cutout treatment as the shop grid, on the thorn field. */
+.merch-section { background: #000 url("../../assets/images/shop-thorns-bg.webp") center top / 1400px auto repeat; }
+.merch-section::before, .merch-soundwave-canvas { display: none; }
+.merch-preview-card { background: transparent; border: 0; border-radius: 0; overflow: visible; backdrop-filter: none; box-shadow: none; width: 380px; }
+.merch-preview-card::before, .merch-preview-overlay { display: none; }
+.merch-preview-card:hover { transform: translateY(-6px); box-shadow: none; border-color: transparent; }
+.merch-preview-image { height: 380px; background: none; overflow: visible; display: flex; align-items: center; justify-content: center; }
+.merch-preview-image img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: transform .4s ease, filter .4s ease; }
+.merch-preview-image img.cutout-ready { opacity: 1; filter: drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(255,255,255,.18)); }
+.merch-preview-card:hover .merch-preview-image img { transform: scale(1.04); filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 0 24px rgba(255,255,255,.28)); }
+.merch-preview-info { text-align: center; padding: .9rem .25rem 0; }
+.merch-preview-title { text-shadow: none; letter-spacing: .06em; font-size: 1.05rem; }
+.merch-preview-price { color: #cfd6e6; text-shadow: none; font-weight: 500; }
+@media (max-width: 600px) { .merch-preview-card { width: 260px; } .merch-preview-image { height: 260px; } }
+
+/* Carousel: slower and smoother. Full width with no fades or clipping; cards a touch smaller so the section sits lighter. */
+.merch-scroll-track { animation-duration: 70s; will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden; }
+.merch-scroll-container { border-radius: 0; background: transparent; padding: 1rem 0; }
+.merch-scroll-container::before, .merch-scroll-container::after { display: none; }
+.merch-preview-card { width: 320px; }
+.merch-preview-image { height: 320px; }
+.merch-preview-image img.cutout-ready { will-change: transform; }   /* glow is rasterised once into the moving layer instead of every frame */
+/* Carousel glow: a single soft shadow is a quarter of the cost of two stacked ones on a moving layer. */
+.merch-scroll-track .merch-preview-image img.cutout-ready { filter: drop-shadow(0 0 10px rgba(255,255,255,.28)); }
+.merch-scroll-track .merch-preview-card:hover .merch-preview-image img { filter: drop-shadow(0 0 14px rgba(255,255,255,.4)); }
+
+/* Hero buttons: flat, square, one shared size. Thin steel border on near-black, no gradient glass, no shimmer sweep, no lift. */
+.hero-buttons { gap: 14px; }
+.hero-buttons .hero-btn {
+    width: 200px; min-width: 0; padding: 0; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 0; border: 1px solid rgba(255,255,255,.38) !important;   /* !important: main.css forces a blue glass border on .merch-btn */
+    background: rgba(0,0,0,.55) !important; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none !important; text-shadow: none; color: #f2ece6 !important;
+    font-size: 1.1rem; font-weight: 400; letter-spacing: .2em;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+.hero-buttons .hero-btn::before, .hero-buttons .hero-btn::after { display: none; }
+.hero-buttons .hero-btn:hover, .hero-buttons .hero-btn:focus-visible { border-color: #fff !important; background: rgba(255,255,255,.08) !important; transform: none !important; box-shadow: none !important; }
+.hero-buttons .hero-btn-text { background: none; -webkit-background-clip: initial; background-clip: initial; -webkit-text-fill-color: currentColor; color: inherit; }
+@media (max-width: 600px) { .hero-buttons { gap: 12px; } .hero-buttons .hero-btn { width: 220px; max-width: none; height: 50px; font-size: 1.05rem; } }
+

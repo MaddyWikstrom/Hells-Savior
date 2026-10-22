@@ -37,7 +37,7 @@ body {
 
 /* Typography */
 h1, h2, h3 {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 2px;
 }
 
@@ -242,7 +242,7 @@ h1, h2, h3 {
 
 .logo-777 {
     color: #0066ff;
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     text-shadow:
         0 0 10px #0066ff,
         2px 2px 0px #000000;
@@ -491,7 +491,7 @@ h1, h2, h3 {
 
 .hero-btn {
     padding: 1.2rem 2.5rem;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 1.3rem;
     font-weight: 700;
     letter-spacing: 3px;
@@ -985,7 +985,7 @@ h1, h2, h3 {
 }
 
 .title-777 {
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 3rem;
     color: #0066ff;
     text-shadow:
@@ -996,7 +996,7 @@ h1, h2, h3 {
 }
 
 .title-main {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 4rem;
     color: #ffffff;
     text-shadow: 
@@ -1175,7 +1175,7 @@ h1, h2, h3 {
     color: #0066ff;
     margin-bottom: 1rem;
     text-shadow: 0 0 10px #0066ff;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 2px;
 }
 
@@ -1741,7 +1741,7 @@ h1, h2, h3 {
     margin-bottom: 0.25rem;
     color: #ffffff;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 1px;
 }
 
@@ -1761,7 +1761,7 @@ h1, h2, h3 {
 }
 
 .official-merch-title {
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: clamp(2.2rem, 4vw, 3.2rem);
     letter-spacing: 4px;
     text-transform: uppercase;
@@ -1803,7 +1803,7 @@ h1, h2, h3 {
 .merch-shop-btn {
     padding: 1rem 2rem;
     font-size: 1.1rem;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     letter-spacing: 2px;
     background: transparent;
     border: 2px solid #0066ff;
@@ -1875,7 +1875,7 @@ h1, h2, h3 {
 
 .stat-number {
     display: block;
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     font-size: 2rem;
     color: #0066ff;
     text-shadow:
@@ -2078,7 +2078,7 @@ h1, h2, h3 {
 
 .footer-777 {
     color: #0066ff;
-    font-family: 'Metal Mania', cursive;
+    font-family: 'Metal Mania', Impact, 'Arial Black', sans-serif;
     text-shadow: 0 0 5px #0066ff;
 }
 
@@ -3132,7 +3132,7 @@ h1, h2, h3 {
 .hamburger-link {
     color: #ffffff;
     text-decoration: none;
-    font-family: 'Bebas Neue', cursive;
+    font-family: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     font-size: 2rem;
     letter-spacing: 3px;
     text-transform: uppercase;

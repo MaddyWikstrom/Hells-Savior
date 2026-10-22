@@ -162,11 +162,11 @@ class ShoppingCart {
         cartItemsContainer.innerHTML = this.items.map(item => {
             const key = item.variant_id || item.id;
             const displayTitle = item.variantTitle
-                ? `${item.title} <span style="color:rgba(255,255,255,0.5);font-size:0.8em;">(${item.variantTitle})</span>`
+                ? `${item.title} <span class="cart-item-variant">${item.variantTitle}</span>`
                 : item.title;
             const imgHtml = item.image
                 ? `<img src="${item.image}" alt="${item.title}" class="cart-item-image">`
-                : `<div class="cart-item-image" style="background:#111;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🛍️</div>`;
+                : `<div class="cart-item-image"></div>`;
 
             return `
                 <div class="cart-item" data-id="${key}">
@@ -174,11 +174,13 @@ class ShoppingCart {
                     <div class="cart-item-details">
                         <div class="cart-item-title">${displayTitle}</div>
                         <div class="cart-item-price">$${(item.price / 100).toFixed(2)}</div>
-                        <div class="cart-item-quantity">
-                            <button class="quantity-btn" onclick="window.cart.updateQuantity('${key}', ${(item.quantity || 1) - 1})">−</button>
-                            <span>${item.quantity || 1}</span>
-                            <button class="quantity-btn" onclick="window.cart.updateQuantity('${key}', ${(item.quantity || 1) + 1})">+</button>
-                            <button class="quantity-btn remove-btn" onclick="window.cart.removeItem('${key}')" title="Remove">×</button>
+                        <div class="cart-item-controls">
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="window.cart.updateQuantity('${key}', ${(item.quantity || 1) - 1})" aria-label="Decrease quantity">−</button>
+                                <span class="cart-item-qty">${item.quantity || 1}</span>
+                                <button class="quantity-btn" onclick="window.cart.updateQuantity('${key}', ${(item.quantity || 1) + 1})" aria-label="Increase quantity">+</button>
+                            </div>
+                            <button class="cart-item-remove" onclick="window.cart.removeItem('${key}')">Remove</button>
                         </div>
                     </div>
                 </div>

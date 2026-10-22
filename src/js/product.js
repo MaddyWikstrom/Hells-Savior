@@ -310,7 +310,7 @@
         mainImg.id = 'pd-main-img';
         mainCell.appendChild(mainImg);
         mainCell.addEventListener('click', function () {
-            openLightbox(mainImg.src);
+            openLightbox(mainImg.dataset.original || mainImg.src);   /* zoom shows the original full-size photo, not the keyed cutout */
         });
         gridEl.appendChild(mainCell);
 
@@ -330,6 +330,7 @@
 
                 thumb.addEventListener('click', function () {
                     // Update main image
+                    delete mainImg.dataset.original;
                     mainImg.src = img.src;
                     currentMainIndex = i;
                     // Update active thumb
@@ -559,10 +560,8 @@
             };
 
             if (window.cart) {
-                // Add quantity times
-                for (let i = 0; i < quantity; i++) {
-                    window.cart.addItem(cartItem);
-                }
+                // cartItem already carries the quantity; adding it once is enough (a loop here multiplied it)
+                window.cart.addItem(cartItem);
                 onATCSuccess(btn);
             } else {
                 // Fallback: open Shopify checkout directly
@@ -1014,7 +1013,7 @@
                 });
             });
             featContent += '</div>';
-            accordionHtml += buildAccordionItem('Features', 'fa-list-check', featContent, false);
+            /* dropped from the page: accordionHtml += buildAccordionItem('Features', 'fa-list-check', featContent, false); */
         }
 
         // Size Chart accordion (includes table + print size)
@@ -1037,7 +1036,7 @@
             extractedSections['notes'].forEach(item => {
                 notesContent += `<p>${item.value}</p>`;
             });
-            accordionHtml += buildAccordionItem('Notes', 'fa-circle-info', notesContent, false);
+            /* dropped from the page: accordionHtml += buildAccordionItem('Notes', 'fa-circle-info', notesContent, false); */
         }
 
         // FAQ accordion — always shown

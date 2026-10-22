@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Hells Savior - About. Learn about the artist, see photos, and discover the story behind the music.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hells Savior">
+    <meta property="og:title" content="About — Hells Savior">
+    <meta property="og:description" content="The story of Hells Savior, in his own words.">
+    <meta property="og:url" content="https://hellssavior.com/about.html">
+    <meta property="og:image" content="https://hellssavior.com/assets/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <title>About - Hells Savior</title>
 
     <!-- Favicon -->
@@ -11,12 +20,14 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="src/css/main.css">
+    <link rel="stylesheet" href="src/css/ascii-flame.css">
     <link rel="stylesheet" href="src/css/animations.css">
     <link rel="stylesheet" href="src/css/about.css">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9WdhyyTh89ZNpQ.woff2">
     <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
@@ -33,20 +44,7 @@
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-left nav-left-desktop">
-                    <div class="logo-grid nav-logos">
-                        <div class="small-logo-container">
-                            <img src="assets/images/logos/bat.png" alt="Bat" class="small-logo bat-logo">
-                        </div>
-                        <div class="small-logo-container">
-                            <img src="assets/images/logos/cowboy_hat.png" alt="Hat" class="small-logo hat-logo">
-                        </div>
-                        <div class="small-logo-container">
-                            <img src="assets/images/logos/skull_crown.png" alt="Skull" class="small-logo skull-logo">
-                        </div>
-                        <div class="small-logo-container">
-                            <img src="assets/images/logos/star.png" alt="Star" class="small-logo star-logo">
-                        </div>
-                    </div>
+                    <!-- nav-left intentionally empty -->
                 </div>
                 <div class="nav-center">
                     <a href="index.html" class="nav-center-logo">
@@ -100,7 +98,7 @@
             </div>
             <div class="cart-footer">
                 <div class="cart-total">
-                    <span>Total: $<span id="cart-total">0.00</span></span>
+                    <span class="cart-total-label">Total</span><span class="cart-total-amount">$<span id="cart-total">0.00</span></span>
                 </div>
                 <button class="checkout-btn" id="checkout-btn" disabled>Checkout</button>
             </div>
@@ -110,12 +108,11 @@
         <!-- About Hero -->
         <section class="about-hero">
             <div class="about-hero-bg">
-                <img src="assets/images/about/about-10.jpeg" alt="Hells Savior" class="about-hero-img about-hero-desktop">
-                <img src="assets/images/about/about-7.jpeg" alt="Hells Savior" class="about-hero-img about-hero-mobile">
+                <img src="assets/images/about/about-hero-desktop.jpg" alt="Hells Savior" class="about-hero-img about-hero-desktop">
                 <div class="about-hero-overlay"></div>
             </div>
             <div class="about-hero-content">
-                <h1 class="about-hero-title">Hells Savior</h1>
+                <h1 class="about-hero-title heading-art"><img src="assets/images/headings/about-hells-savior.png" alt="Hells Savior" width="1800" height="440"></h1>
             </div>
         </section>
 
@@ -151,8 +148,11 @@
                                 I work closely with my manager, Tsu9mii, who's got ten plus years in the game and has helped me cultivate everything I've achieved so far.
                             </p>
                             <p class="bio-sign-off">
-                                Love,<br>
-                                <strong>Hell's Savior — The Bat Boy &bull; The Dark Cowboy aka the White Hoe Slayer</strong>
+                                <img src="assets/images/about/sign-pentagram.png" alt="" class="bio-signature-mark" aria-hidden="true">
+                                <span class="bio-sign-text">
+                                    Love,<br>
+                                    <strong><span class="bio-sign-name">Hell's Savior</span> — The Bat Boy &bull; The Dark Cowboy aka the White Hoe Slayer</strong>
+                                </span>
                             </p>
                         </div>
                     </div>
@@ -283,26 +283,33 @@
                             <a href="https://www.instagram.com/tsu9mii_savage/" target="_blank">DM @tsu9mii_savage on Instagram</a>
                         </div>
                     </div>
+                    
                     <div class="footer-section footer-social">
                         <h3>Follow</h3>
                         <div class="footer-social-links">
                             <a href="https://soundcloud.com/hellssavior" target="_blank" class="footer-social-link">
-                                <i class="fab fa-soundcloud"></i><span>SoundCloud</span>
+                                <i class="fab fa-soundcloud"></i>
+                                <span>SoundCloud</span>
                             </a>
                             <a href="https://open.spotify.com/artist/6ymhBvJpIxbmAzskeuLHOm?si=hUrQgnj4Qtuc20bTeUz5wQ" target="_blank" class="footer-social-link">
-                                <i class="fab fa-spotify"></i><span>Spotify</span>
+                                <i class="fab fa-spotify"></i>
+                                <span>Spotify</span>
                             </a>
                             <a href="https://www.instagram.com/luvhellssavior/" target="_blank" class="footer-social-link">
-                                <i class="fab fa-instagram"></i><span>Instagram</span>
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
                             </a>
                             <a href="https://www.tiktok.com/@hellssavior" target="_blank" class="footer-social-link">
-                                <i class="fab fa-tiktok"></i><span>TikTok</span>
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
                             </a>
                             <a href="https://youtube.com/@hellssavior" target="_blank" class="footer-social-link">
-                                <i class="fab fa-youtube"></i><span>YouTube</span>
+                                <i class="fab fa-youtube"></i>
+                                <span>YouTube</span>
                             </a>
                         </div>
                     </div>
+                    
                     <div class="footer-section footer-links footer-links-desktop">
                         <h3>Quick Links</h3>
                         <div class="footer-nav-links">
@@ -310,13 +317,14 @@
                             <a href="shop.html">Shop</a>
                             <a href="shows.html">Shows</a>
                             <a href="about.html">About</a>
-                            <a href="index.html#contact">Contact</a>
                         </div>
                     </div>
                 </div>
+                
                 <div class="footer-ascii">
                     <pre id="ascii-logo" class="ascii-logo" aria-label="Hells Savior"></pre>
                 </div>
+                
                 <div class="footer-bottom">
                     <p>&copy; 2026 Hells Savior. All rights reserved.</p>
                 </div>
@@ -327,6 +335,7 @@
 
     <!-- JavaScript -->
     <script src="src/js/main.js"></script>
+    <script src="src/js/ascii-flame.js"></script>
     <script src="src/js/shopify.js"></script>
     <script src="src/js/cart.js"></script>
     <script>
